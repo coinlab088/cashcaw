@@ -1,0 +1,146 @@
+import type { ReactNode } from 'react'
+import { usePrototype } from '../context/PrototypeContext'
+import type { BottomTabId } from '../data/mock'
+import { useInspect } from '../context/InspectContext'
+
+const tabs: { id: BottomTabId; label: string }[] = [
+  { id: 'home', label: '首页' },
+  { id: 'market', label: '行情' },
+  { id: 'trade', label: '交易' },
+  { id: 'assets', label: '资产' },
+]
+
+export function DevPanel() {
+  const {
+    isLoggedIn,
+    setLoggedIn,
+    activeTab,
+    setActiveTab,
+    copyTrading,
+    setCopyTradingAuthorized,
+    openLogin,
+    openRegister,
+    openAccount,
+    openComplianceRestriction,
+    openKline,
+  } = usePrototype()
+  const { inspectMode, toggleInspectMode } = useInspect()
+
+  return (
+    <div className="fixed bottom-4 right-4 z-50 w-52 rounded-lg border border-border bg-elevated p-3 shadow-md">
+      <p className="mb-2 text-caption font-semibold uppercase tracking-wide text-brand">
+        原型调试
+      </p>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">切图批注</p>
+        <ToggleBtn active={inspectMode} onClick={toggleInspectMode}>
+          {inspectMode ? '批注开' : '批注关'}
+        </ToggleBtn>
+      </div>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">快捷</p>
+        <div className="flex flex-wrap gap-1">
+          <ToggleBtn active={false} onClick={() => openKline()}>
+            K 线页
+          </ToggleBtn>
+        </div>
+      </div>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">登录态</p>
+        <div className="flex gap-1">
+          <ToggleBtn active={!isLoggedIn} onClick={() => setLoggedIn(false)}>
+            游客
+          </ToggleBtn>
+          <ToggleBtn active={isLoggedIn} onClick={() => setLoggedIn(true)}>
+            已登录
+          </ToggleBtn>
+        </div>
+      </div>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">认证流</p>
+        <div className="flex flex-wrap gap-1">
+          <ToggleBtn active={false} onClick={openLogin}>
+            登录页
+          </ToggleBtn>
+          <ToggleBtn active={false} onClick={openRegister}>
+            注册页
+          </ToggleBtn>
+          <ToggleBtn active={false} onClick={openAccount}>
+            账户设置
+          </ToggleBtn>
+        </div>
+      </div>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">带单合约</p>
+        <div className="flex gap-1">
+          <ToggleBtn
+            active={!copyTrading.authorized}
+            onClick={() => setCopyTradingAuthorized(false)}
+          >
+            普通
+          </ToggleBtn>
+          <ToggleBtn
+            active={copyTrading.authorized}
+            onClick={() => setCopyTradingAuthorized(true)}
+          >
+            带单授权
+          </ToggleBtn>
+        </div>
+      </div>
+
+      <div className="mb-3">
+        <p className="mb-1.5 text-caption text-secondary">合规</p>
+        <ToggleBtn
+          active={false}
+          onClick={() => openComplianceRestriction({ module: 'trade' })}
+        >
+          地区限制弹窗
+        </ToggleBtn>
+      </div>
+
+      <div>
+        <p className="mb-1.5 text-caption text-secondary">页面</p>
+        <div className="grid grid-cols-2 gap-1">
+          {tabs.map((tab) => (
+            <ToggleBtn
+              key={tab.id}
+              active={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </ToggleBtn>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ToggleBtn({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-md px-2 py-1.5 text-caption transition-colors duration-200 ${
+        active
+          ? 'bg-brand font-semibold text-brand-dark'
+          : 'bg-sunken text-secondary active:opacity-70'
+      }`}
+    >
+      {children}
+    </button>
+  )
+}

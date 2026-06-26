@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+tsconfig.tsbuildinfo
+
+# logs
+*.log
+
+# env
+.env
+.env.*
+
+# editor
+.DS_Store
+
+# python
+__pycache__/
+*.pyc

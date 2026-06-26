@@ -1,0 +1,9 @@
+# Cash Caw 项目规则
+
+本目录为 **Cash Caw（CC）** 独立交易所演示稿，与 `exchange-app-coinlab` 无关。
+
+- 产品：现货 + 合约 + 信号带单；仅 **App 390×812**
+- 主题：**蓝白**（`#3689FF`），不用 CoinLab 黄黑
+- 部署：`coinlab088/cashcaw` → Pages `/cashcaw/`
+- 演示评审用 `/demo`，勿与 CoinLab 混链
+- 归档说明：`docs/ARCHIVE.md`
